@@ -7,12 +7,22 @@ int main() {
     if (!(cin >> cases)) return 0;
     while (cases--) {
         string chars;
+        char quote;
+        cin >> quote;
+        getline(cin, chars, '"');
+
         double mini, maxi, preci, minr, maxr, precr;
-        cin >> chars >> mini >> maxi >> preci >> minr >> maxr >> precr;
-        chars += ' ';
-        for (double ci = mini; ci <= maxi + 1e-9; ci += preci) {
+        cin >> mini >> maxi >> preci >> minr >> maxr >> precr;
+
+        for (int r = 0; ; r++) {
+            double ci = mini + r * preci;
+            if (ci > maxi + 1e-9) break;
+
             string row = "";
-            for (double cr = minr; cr <= maxr + 1e-9; cr += precr) {
+            for (int c = 0; ; c++) {
+                double cr = minr + c * precr;
+                if (cr > maxr + 1e-9) break;
+
                 double zr = 0.0, zi = 0.0;
                 int iter = 0;
                 while (iter < 12 && (zr * zr + zi * zi) <= 4.0 + 1e-12) {
@@ -21,7 +31,12 @@ int main() {
                     zr = nzr;
                     iter++;
                 }
-                row += chars[iter];
+
+                if (iter == 12 && (zr * zr + zi * zi) <= 4.0 + 1e-12) {
+                    row += ' ';
+                } else {
+                    row += chars[iter - 1];
+                }
             }
             cout << row << "\n";
         }
